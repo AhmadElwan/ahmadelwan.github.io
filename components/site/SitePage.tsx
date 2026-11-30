@@ -102,12 +102,6 @@ export function SitePage() {
       <main id="main" tabIndex={-1}>
         <section className="s-hero s-wrap" id="top" aria-labelledby="hero-title">
           <div className="s-hero-l">
-            {profile.availability && (
-              <p className="s-avail">
-                <i aria-hidden="true" />
-                {profile.availability}
-              </p>
-            )}
             <p className="s-eyebrow">
               {profile.title} · {profile.location}
             </p>

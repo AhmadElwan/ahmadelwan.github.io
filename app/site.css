@@ -247,35 +247,6 @@ em {
   align-items: center;
   padding-block: clamp(28px, 5vw, 70px) clamp(28px, 4vw, 52px);
 }
-.s-avail {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  padding: 7px 14px 7px 12px;
-  border: 2px solid var(--ink);
-  background: var(--white);
-  font-size: 14px;
-  font-weight: 700;
-  border-width: 1.5px;
-  border-radius: 999px;
-  box-shadow: var(--soft);
-}
-.s-avail i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: s-pulse 1.8s ease-out infinite;
-}
-@keyframes s-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(var(--acc-rgb), 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 11px rgba(var(--acc-rgb), 0);
-  }
-}
 .s-eyebrow {
   font-family: var(--mono);
   font-size: 13px;
@@ -1150,8 +1121,7 @@ em {
   html {
     scroll-behavior: auto;
   }
-  .s-art .ring,
-  .s-avail i {
+  .s-art .ring {
     animation: none;
   }
   .s-marq-track {
