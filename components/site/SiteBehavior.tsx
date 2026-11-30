@@ -43,7 +43,6 @@ function useScrollReveal() {
 
     const revealAll = () => items.forEach((item) => item.classList.add("in"));
 
-    // Automated browsers (agents, crawlers that render pages) never scroll, so show everything at once.
     if (reduceMotion || navigator.webdriver || !("IntersectionObserver" in window)) {
       revealAll();
       return;
