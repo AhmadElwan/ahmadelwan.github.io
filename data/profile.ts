@@ -45,7 +45,7 @@ export const profile = {
 
   facts: [
     { value: "Next.js", label: "my main stack at work" },
-    { value: "Level 1", label: "top of the five intermediate levels" },
+    { value: "2.5 years", label: "building software professionally" },
     { value: "3 fields", label: "front-end, back-end, digital growth" },
   ],
 
@@ -62,8 +62,8 @@ export const profile = {
     },
     {
       title: "WordPress sites",
-      body: "Business websites on WordPress, the way I've built them for a client and for my own company.",
-      tags: ["WordPress"],
+      body: "Business websites on WordPress, as I've built them for clients and for the company's websites.",
+      tags: ["WordPress", "ACF"],
     },
     {
       title: "SEO, ads & CRM",
@@ -73,14 +73,14 @@ export const profile = {
   ],
 
   about: [
-    "I'm an Intermediate Software Engineer (Level 1). I've moved across the stack: backend services in .NET and later Python, WordPress sites, and front-end work with a large US media publisher on their content-heavy Next.js site.",
-    "Alongside engineering I worked on the company's digital marketing team: improving SEO, running paid campaigns, and building the sales funnel in HubSpot for the leadership team. That mix means I think about the reader, the business goal and the code at the same time.",
-    "These days I work in weekly sprints with product and editorial teams, shipping features, fixing bugs and acting on feedback, and I built an agentic newsletter system together with the client's AI lead.",
+    "I'm a Mid-Level Software Engineer with 2.5 years of professional experience. I've moved across the stack: backend services in .NET and later Python, WordPress sites, and front-end work with a large US media publisher on their content-heavy Next.js site.",
+    "Alongside engineering I worked on the company's digital marketing team: improving SEO, running paid campaigns, and building the sales funnel in HubSpot for the leadership team and stakeholders. That mix means I think about the reader, the business goal and the code at the same time.",
+    "These days I work in weekly sprints with product and editorial teams, shipping features, fixing bugs and acting on feedback. I also build proofs of concept for new ideas and help come up with them, and I built an agentic newsletter system in collaboration with the AI team.",
   ],
 
   experience: {
     org: "Optimum Partners",
-    role: "Intermediate Software Engineer",
+    role: "Mid-Level Software Engineer",
     place: "Amman, Jordan",
     period: "Jul 2024 – Present",
     areasLabel: "What I've worked on",
@@ -94,7 +94,8 @@ export const profile = {
           "Worked on consent management with Ketch and on optimizing the site's ads system.",
           "Worked with Google Cloud Platform (GCP) as part of the client's stack.",
           "Contributed to special projects on the website: the online games and a registration wall.",
-          "Built an agentic newsletter system together with the client's AI lead.",
+          "Build proofs of concept for new ideas and help come up with them.",
+          "Built an agentic newsletter system in collaboration with the AI team.",
         ],
       },
       {
@@ -105,7 +106,7 @@ export const profile = {
         points: [
           "Performed SEO optimization for the company's websites.",
           "Managed paid advertising campaigns on Outbrain, LinkedIn Ads and Google Ads.",
-          "Built the company's sales funnel in HubSpot, configuring the objects, properties and views required by the leadership team.",
+          "Built the company's sales funnel in HubSpot, configuring the objects, properties and views required by the leadership team and stakeholders.",
         ],
       },
       {
@@ -122,7 +123,7 @@ export const profile = {
       {
         label: "WordPress",
         meta: "Client and company websites",
-        summary: "Delivered WordPress work for both a client and the company itself.",
+        summary: "Delivered WordPress work for clients and the company's websites.",
         points: [
           "Worked on a WordPress website for a client's project.",
           "Built two websites for Optimum Partners using WordPress.",
@@ -138,8 +139,8 @@ export const profile = {
       title: "Publisher website",
       kind: "Front-end · Next.js",
       summary:
-        "Day-to-day feature development and bug fixing on the content-heavy Next.js site of a large US media publisher, working from a steady flow of product and editorial requests.",
-      tags: ["Next.js", "React"],
+        "Day-to-day feature development on the content-heavy Next.js site of a large US media publisher, working from a steady flow of product and editorial requests.",
+      tags: ["Next.js", "React", "GraphQL", "GCP"],
       confidential: true,
     },
     {
@@ -153,7 +154,7 @@ export const profile = {
     {
       title: "Registration wall",
       kind: "Special project",
-      summary: "Worked on a registration wall, a flow that asks readers to sign up in order to keep reading.",
+      summary: "Worked on a registration wall as a special project on the publisher's Next.js website.",
       tags: ["Next.js", "User flows"],
       confidential: true,
     },
@@ -161,14 +162,14 @@ export const profile = {
       title: "Consent & ads",
       kind: "Platform work",
       summary: "Worked on consent management with Ketch and on optimizing the site's ads system.",
-      tags: ["Ketch", "Ads", "GCP"],
+      tags: ["Ketch", "Ads", "GAM"],
       confidential: true,
     },
     {
       title: "Agentic newsletters",
       kind: "AI",
       summary:
-        "A newsletter system built around AI agents, developed together with the client's AI lead. The details are kept private.",
+        "A newsletter system built around AI agents, developed in collaboration with the AI team. The details are kept private.",
       tags: ["AI agents", "Newsletters"],
       confidential: true,
     },
@@ -177,13 +178,13 @@ export const profile = {
       kind: "Back-end · Microservices",
       summary:
         "Attendance tracking and leave management for an employee-management product, from .NET and Entity Framework to Python FastAPI microservices built with Clean Architecture and DDD.",
-      tags: ["FastAPI", "SQLAlchemy", "Pydantic", "PostgreSQL", "Docker", ".NET"],
+      tags: ["FastAPI", "SQLAlchemy", "Pydantic", "PostgreSQL", "Docker", ".NET", "Entity Framework"],
     },
     {
       title: "CRM and Sales Funnel Management",
       kind: "CRM · Growth",
       summary:
-        "Built the sales funnel in HubSpot and configured the objects, properties and views required by the leadership team.",
+        "Built the sales funnel in HubSpot and configured the objects, properties and views required by the leadership team and stakeholders.",
       tags: ["HubSpot", "CRM", "Sales ops"],
     },
     {
@@ -191,7 +192,7 @@ export const profile = {
       kind: "Digital marketing",
       summary:
         "SEO optimization for the company's websites, plus paid campaigns across Outbrain, LinkedIn Ads and Google Ads.",
-      tags: ["SEO", "Google Ads", "LinkedIn Ads", "Outbrain"],
+      tags: ["SEO", "GA4", "GTM", "GSC"],
     },
   ] satisfies Project[],
 
@@ -214,7 +215,7 @@ export const profile = {
     },
     {
       group: "Also",
-      items: ["WordPress", "Agentic AI systems"],
+      items: ["WordPress", "ACF", "Agentic AI systems", "GA4", "GTM", "GSC"],
     },
   ] satisfies SkillGroup[],
 
