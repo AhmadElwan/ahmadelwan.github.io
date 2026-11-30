@@ -43,7 +43,7 @@ export const profile = {
 
   headline: "I build for the web end to end, and I understand *what makes it grow*.",
   intro:
-    "Software engineer at Optimum Partners in Amman. I work on a major US publisher's Next.js website today, and I've also built backend microservices, WordPress sites, and the SEO, ads and CRM systems behind a company's growth.",
+    "Software engineer at Optimum Partners in Amman. I work on the content-heavy Next.js site of a large US media publisher today, and I've also built backend microservices, WordPress sites, and the SEO, ads and CRM systems behind a company's growth.",
 
   facts: [
     { value: "2.5 yrs", label: "building software professionally" },
@@ -75,7 +75,7 @@ export const profile = {
   ],
 
   about: [
-    "I'm an Intermediate Software Engineer (Level 1). Over two and a half years I've moved across the stack: backend services in .NET and later Python, WordPress sites, and I've been working for more than a year with a major US media publisher on their website.",
+    "I'm an Intermediate Software Engineer (Level 1). Over two and a half years I've moved across the stack: backend services in .NET and later Python, WordPress sites, and I've been working for more than a year with a large US media publisher on their content-heavy Next.js site.",
     "Alongside engineering I spent more than a year on the company's digital marketing team: improving SEO, running paid campaigns, and building the sales funnel in HubSpot for the leadership team. That mix means I think about the reader, the business goal and the code at the same time.",
     "These days I work in weekly sprints with product and editorial teams, shipping features, fixing bugs and acting on feedback, and I built an agentic newsletter system together with the client's AI lead.",
   ],
@@ -89,7 +89,7 @@ export const profile = {
     areas: [
       {
         label: "Front-end",
-        meta: "Client: a major US media publisher · since Sep 2025",
+        meta: "Client: a large US media publisher with a content-heavy Next.js site · since Sep 2025",
         summary: "Part of the client's team, working mostly on their Next.js website.",
         points: [
           "Ship new features and fix bugs in weekly sprints, driven by requests from the product and editorial teams.",
@@ -140,7 +140,7 @@ export const profile = {
       title: "Publisher website",
       kind: "Front-end · Next.js",
       summary:
-        "Day-to-day feature development and bug fixing on a major US media publisher's Next.js website, working from a steady flow of product and editorial requests.",
+        "Day-to-day feature development and bug fixing on the content-heavy Next.js site of a large US media publisher, working from a steady flow of product and editorial requests.",
       tags: ["Next.js", "React"],
       confidential: true,
     },
