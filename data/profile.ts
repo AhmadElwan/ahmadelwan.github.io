@@ -231,6 +231,19 @@ export const profile = {
       "SEO",
       "HubSpot",
     ],
+    knowsAbout: [
+      "Next.js",
+      "React",
+      "Python",
+      "FastAPI",
+      ".NET",
+      "PostgreSQL",
+      "Docker",
+      "WordPress",
+      "SEO",
+      "Google Ads",
+      "HubSpot",
+    ],
   },
 };
 

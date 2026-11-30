@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: profile.seo.description,
   keywords: profile.seo.keywords,
   authors: [{ name: profile.name }],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/markdown": "/llms.txt" } },
   openGraph: {
     type: "website",
     url: "/",

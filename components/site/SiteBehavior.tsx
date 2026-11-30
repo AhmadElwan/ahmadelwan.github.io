@@ -41,10 +41,15 @@ function useScrollReveal() {
     const items = Array.from(document.querySelectorAll<HTMLElement>("[data-rv]"));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach((item) => item.classList.add("in"));
+    const revealAll = () => items.forEach((item) => item.classList.add("in"));
+
+    // Automated browsers (agents, crawlers that render pages) never scroll, so show everything at once.
+    if (reduceMotion || navigator.webdriver || !("IntersectionObserver" in window)) {
+      revealAll();
       return;
     }
+
+    window.addEventListener("beforeprint", revealAll);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -61,7 +66,10 @@ function useScrollReveal() {
       item.style.setProperty("--d", `${(index % REVEAL_STAGGER_STEPS) * REVEAL_STAGGER_MS}ms`);
       observer.observe(item);
     });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("beforeprint", revealAll);
+    };
   }, []);
 }
 
