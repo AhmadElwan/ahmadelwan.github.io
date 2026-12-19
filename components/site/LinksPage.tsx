@@ -38,7 +38,7 @@ export function LinksPage() {
           ))}
         </ul>
         <p className="lk-fine">
-          Taps on these links tell me someone visited. No personal details are collected.
+          Taps on these links tell me someone visited, with their device type and IP address.
         </p>
       </div>
     </main>
