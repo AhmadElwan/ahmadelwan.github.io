@@ -5,12 +5,12 @@ import { profile } from "@/data/profile";
 import { notifyTap, notifyVisit, rememberOwner } from "@/lib/notify";
 import { Branch } from "./Branch";
 import { Logo } from "./Logo";
-import { SayHi } from "./SayHi";
 
 const items = [
   { label: "LinkedIn", note: "Connect with me", href: profile.contact.linkedin },
   { label: "Portfolio", note: "My work, services and CV", href: "/" },
   { label: "Snapchat", note: "Add me, ahmad.elwan2", href: profile.contact.snapchat },
+  { label: "Say hi", note: "Opens a chat with me on Instagram", href: profile.contact.instagramChat },
 ];
 
 export function LinksPage() {
@@ -37,9 +37,6 @@ export function LinksPage() {
               </a>
             </li>
           ))}
-          <li style={{ animationDelay: "390ms" }}>
-            <SayHi />
-          </li>
         </ul>
         <p className="lk-fine">
           Taps on these links tell me someone visited, with their device type and IP address.
