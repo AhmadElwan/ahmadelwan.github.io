@@ -7,9 +7,9 @@ import { Branch } from "./Branch";
 import { Logo } from "./Logo";
 
 const items = [
-  { label: "Snapchat", note: "Add me, ahmad.elwan2", href: profile.contact.snapchat },
   { label: "LinkedIn", note: "Connect with me", href: profile.contact.linkedin },
   { label: "Portfolio", note: "My work, services and CV", href: "/" },
+  { label: "Snapchat", note: "Add me, ahmad.elwan2", href: profile.contact.snapchat },
 ];
 
 export function LinksPage() {
