@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: profile.seo.description },
   formatDetection: { telephone: false },
 
+  verification: profile.analytics.searchConsole ? { google: profile.analytics.searchConsole } : undefined,
   robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 

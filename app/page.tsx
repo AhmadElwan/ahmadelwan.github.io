@@ -13,7 +13,7 @@ export default function Page() {
     jobTitle: profile.title,
     url: siteUrl,
     email: profile.contact.email ? `mailto:${profile.contact.email}` : undefined,
-    image: `${siteUrl}/opengraph-image.png`,
+    ...(profile.photo ? { image: `${siteUrl}${profile.photo}` } : {}),
     description: profile.seo.description,
     address: { "@type": "PostalAddress", addressLocality: "Amman", addressCountry: "JO" },
     worksFor: { "@type": "Organization", name: profile.experience.org },

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { track, trackFormJourney, type FormJourney } from "@/lib/analytics";
 
 type Status = { message: string; kind: "" | "ok" | "error" };
 
@@ -15,6 +16,13 @@ const SENT = "Thanks, your message is in. I will reply by email.";
 export function ContactForm({ endpoint, accessKey, to }: ContactFormProps) {
   const [status, setStatus] = useState<Status>({ message: "", kind: "" });
   const [sending, setSending] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const journey = useRef<FormJourney | null>(null);
+
+  useEffect(() => {
+    journey.current = trackFormJourney(formRef.current, "contact");
+    return () => journey.current?.stop();
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,6 +40,7 @@ export function ContactForm({ endpoint, accessKey, to }: ContactFormProps) {
     const message = String(data.get("message") ?? "").trim();
     if (!name || !email || !message) {
       setStatus({ message: "Please fill in all fields.", kind: "error" });
+      track("contact_form_error", { form_id: "contact", error_type: "validation" });
       return;
     }
 
@@ -41,6 +50,8 @@ export function ContactForm({ endpoint, accessKey, to }: ContactFormProps) {
       const body = `${message}\n\n${name} (${email})`;
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus({ message: "Opening your email app…", kind: "" });
+      track("contact_form_mailto", { form_id: "contact" });
+      journey.current?.complete();
       return;
     }
 
@@ -62,16 +73,19 @@ export function ContactForm({ endpoint, accessKey, to }: ContactFormProps) {
       const result: { success?: boolean } = await response.json().catch(() => ({}));
       if (!response.ok || result.success === false) throw new Error("Request failed");
       setStatus({ message: SENT, kind: "ok" });
+      track("generate_lead", { form_id: "contact" });
+      journey.current?.complete();
       form.reset();
     } catch {
       setStatus({ message: `Something went wrong. Please email me directly at ${to}.`, kind: "error" });
+      track("contact_form_error", { form_id: "contact", error_type: "server" });
     } finally {
       setSending(false);
     }
   }
 
   return (
-    <form id="contact-form" className="s-form" onSubmit={onSubmit}>
+    <form id="contact-form" className="s-form" ref={formRef} onSubmit={onSubmit}>
       <label>
         <span>Name</span>
         <input name="name" type="text" autoComplete="name" required maxLength={120} />

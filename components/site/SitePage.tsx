@@ -1,6 +1,6 @@
 import { profile, contactLinks } from "@/data/profile";
 import { posts } from "@/data/posts";
-import { formConfig } from "@/lib/config";
+import { clarityId, cloudflareToken, formConfig, gaId, siteUrl } from "@/lib/config";
 import { Accent } from "@/components/Accent";
 import { PostsBlock } from "@/components/PostsBlock";
 import { Logo } from "./Logo";
@@ -10,6 +10,7 @@ import { Clock } from "./Clock";
 import { Cover } from "./covers";
 import { ContactForm } from "./ContactForm";
 import { SiteBehavior } from "./SiteBehavior";
+import { Analytics } from "./Analytics";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const STACK = [
@@ -92,7 +93,7 @@ export function SitePage() {
                 </li>
               </ul>
             </details>
-            <a className="s-pill" href="#contact">
+            <a className="s-pill" href="#contact" data-cta="hire_me" data-cta-loc="header">
               Hire me
             </a>
           </div>
@@ -110,14 +111,21 @@ export function SitePage() {
             </h1>
             <p className="s-intro">{profile.intro}</p>
             <p className="s-btns">
-              <a className="s-btn s-btn-red" href="#contact">
+              <a className="s-btn s-btn-red" href="#contact" data-cta="start_project" data-cta-loc="hero">
                 Start a project
               </a>
-              <a className="s-btn" href="#work">
+              <a className="s-btn" href="#work" data-cta="see_the_work" data-cta-loc="hero">
                 See the work
               </a>
               {profile.contact.cv && (
-                <a className="s-btn s-btn-ghost" href={profile.contact.cv}>
+                <a
+                  className="s-btn"
+                  href={profile.contact.cv}
+                  data-cta="cv_download"
+                  data-cta-loc="hero"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Download CV
                 </a>
               )}
@@ -152,7 +160,7 @@ export function SitePage() {
         <section className="s-dark" id="services" aria-labelledby="services-title">
           <div className="s-wrap s-sec">
             <h2 id="services-title" className="s-label">
-              <span>({n.services})</span> Services
+              <span aria-hidden="true">({n.services})</span> Services
             </h2>
             <p className="s-h2" data-rv>
               What I can do <em>for you.</em>
@@ -172,7 +180,12 @@ export function SitePage() {
               ))}
             </ol>
             <p className="s-svc-cta" data-rv>
-              <a className="s-btn s-btn-light" href="#contact">
+              <a
+                className="s-btn s-btn-light"
+                href="#contact"
+                data-cta="tell_me_about_your_project"
+                data-cta-loc="services"
+              >
                 Tell me about your project
               </a>
             </p>
@@ -181,7 +194,7 @@ export function SitePage() {
 
         <section className="s-wrap s-sec" id="work" aria-labelledby="work-title">
           <h2 id="work-title" className="s-label">
-            <span>({n.work})</span> Selected work
+            <span aria-hidden="true">({n.work})</span> Selected work
           </h2>
           <p className="s-h2" data-rv>
             Things I&apos;ve <em>built and run.</em>
@@ -210,7 +223,7 @@ export function SitePage() {
 
         <section className="s-wrap s-sec" id="experience" aria-labelledby="exp-title">
           <h2 id="exp-title" className="s-label">
-            <span>({n.exp})</span> Experience
+            <span aria-hidden="true">({n.exp})</span> Experience
           </h2>
           <div className="s-emp" data-rv>
             <p className="s-h2">{exp.org}</p>
@@ -235,11 +248,25 @@ export function SitePage() {
               </li>
             ))}
           </ol>
+          {profile.contact.cv && (
+            <p className="s-btns">
+              <a
+                className="s-btn s-btn-red"
+                href={profile.contact.cv}
+                data-cta="cv_download"
+                data-cta-loc="experience"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download the full CV
+              </a>
+            </p>
+          )}
         </section>
 
         <section className="s-wrap s-sec" id="about" aria-labelledby="about-title">
           <h2 id="about-title" className="s-label">
-            <span>({n.about})</span> About
+            <span aria-hidden="true">({n.about})</span> About
           </h2>
           <div className="s-about">
             <p className="s-lead" data-rv>
@@ -255,7 +282,7 @@ export function SitePage() {
 
         <section className="s-wrap s-sec" id="skills" aria-labelledby="skills-title">
           <h2 id="skills-title" className="s-label">
-            <span>({n.skills})</span> Skills
+            <span aria-hidden="true">({n.skills})</span> Skills
           </h2>
           <div className="s-skills">
             {profile.skills.map((g) => (
@@ -274,7 +301,7 @@ export function SitePage() {
         {hasPosts && (
           <section className="s-wrap s-sec" id="posts" aria-labelledby="posts-title">
             <h2 id="posts-title" className="s-label">
-              <span>({n.posts})</span> Posts
+              <span aria-hidden="true">({n.posts})</span> Posts
             </h2>
             <p className="s-h2" data-rv>
               Notes from <em>building.</em>
@@ -287,7 +314,7 @@ export function SitePage() {
           <Branch className="s-contact-branch" />
           <div className="s-wrap">
             <p className="s-label s-label-ink">
-              <span>({hasPosts ? "07" : "06"})</span> Contact
+              <span aria-hidden="true">({hasPosts ? "07" : "06"})</span> Contact
             </p>
             <h2 id="contact-title" className="s-big">
               Let&apos;s work <span>together.</span>
@@ -298,7 +325,11 @@ export function SitePage() {
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      {...(l.href.startsWith("http") ? { rel: "noopener noreferrer", target: "_blank" } : {})}
+                      data-cta={l.label === "CV" ? "cv_download" : `contact_${l.label.toLowerCase()}`}
+                      data-cta-loc="contact"
+                      {...(l.href.startsWith("http") || l.href.endsWith(".pdf")
+                        ? { rel: "noopener noreferrer", target: "_blank" }
+                        : {})}
                     >
                       <small>{l.label}</small>
                       <span>{l.display}</span>
@@ -318,11 +349,26 @@ export function SitePage() {
             <Logo className="s-foot-sym" />© <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
             {profile.name} · {profile.location}
           </span>
-          <a href="#top">Back to top</a>
+          <span className="s-foot-r">
+            {gaId && (
+              <button type="button" className="s-foot-btn" data-consent-open>
+                Analytics settings
+              </button>
+            )}
+            <a href="#top">Back to top</a>
+          </span>
         </div>
       </footer>
 
       <SiteBehavior />
+      {gaId && (
+        <Analytics
+          gaId={gaId}
+          clarityId={clarityId}
+          cloudflareToken={cloudflareToken}
+          liveHost={new URL(siteUrl).hostname}
+        />
+      )}
     </>
   );
 }

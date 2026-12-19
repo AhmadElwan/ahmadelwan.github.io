@@ -17,3 +17,16 @@ export const formConfig = {
   key: web3formsKey,
   to: profile.contact.email,
 };
+
+const rawGaId = clean(process.env.NEXT_PUBLIC_GA_ID) || clean(profile.analytics.ga4Id);
+
+export const gaId = /^G-[A-Z0-9]{6,}$/.test(rawGaId) ? rawGaId : "";
+
+const rawClarityId = clean(process.env.NEXT_PUBLIC_CLARITY_ID) || clean(profile.analytics.clarityId);
+
+export const clarityId = /^[a-z0-9]{8,12}$/.test(rawClarityId) ? rawClarityId : "";
+
+const rawCloudflareToken =
+  clean(process.env.NEXT_PUBLIC_CLOUDFLARE_TOKEN) || clean(profile.analytics.cloudflareToken);
+
+export const cloudflareToken = /^[a-f0-9]{32}$/.test(rawCloudflareToken) ? rawCloudflareToken : "";

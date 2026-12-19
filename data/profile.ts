@@ -31,7 +31,14 @@ export const profile = {
     email: "ahmadmelwan02@gmail.com",
     linkedin: "https://www.linkedin.com/in/ahmadelwan/",
     github: "https://github.com/AhmadElwan",
-    cv: "",
+    cv: "/ahmad-elwan-cv.pdf",
+  },
+
+  analytics: {
+    ga4Id: "G-3VT4CK8WSZ",
+    clarityId: "zvnfuudb16",
+    cloudflareToken: "ef3b996aad5c47bd81f650d5c15b7a53",
+    searchConsole: "8zQn5vv_HxEw0MnXfWRIZQl3VB9lcjwYBMnjFQFvFgM",
   },
 
   form: {

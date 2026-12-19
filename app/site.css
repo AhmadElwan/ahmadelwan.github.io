@@ -137,9 +137,6 @@ em {
   border-color: var(--ink);
   box-shadow: 5px 5px 0 var(--accent);
 }
-.s-btn-ghost {
-  border-color: rgba(13, 13, 13, 0.35);
-}
 .s-btn-light {
   background: var(--paper);
   border-color: var(--paper);
@@ -1478,4 +1475,91 @@ em {
   .s-contact .s-links a span {
     font-size: 17.5px;
   }
+}
+.s-foot-r {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.s-foot-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  padding-inline: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.s-consent {
+  position: fixed;
+  left: 50%;
+  bottom: var(--edge);
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  width: min(calc(100% - 2 * clamp(16px, 3.2vw, 44px)), calc(var(--maxw) - 88px));
+  padding: 16px 20px 16px 28px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-md);
+  box-shadow: var(--soft-up);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.s-consent p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+.s-consent-btns {
+  display: flex;
+  flex: 0 1 auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.s-consent button {
+  appearance: none;
+  cursor: pointer;
+  font: 700 15px/1 var(--sans);
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.s-consent-yes {
+  background: var(--accent);
+  border: 0;
+  color: var(--on);
+}
+.s-consent-mid {
+  background: var(--paper);
+  border: 0;
+  color: var(--ink);
+}
+.s-consent .s-consent-no {
+  background: transparent;
+  border: 2px solid var(--paper);
+  color: var(--paper);
+}
+.s-consent-mid:hover {
+  background: var(--accent);
+}
+.s-consent-yes:hover {
+  background: var(--paper);
+}
+.s-consent-no:hover {
+  background: var(--paper);
+  color: var(--ink);
 }

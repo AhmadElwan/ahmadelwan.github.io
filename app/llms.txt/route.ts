@@ -41,7 +41,7 @@ export function GET() {
     "",
     "## Contact",
     "",
-    ...contactLinks().map((l) => bullet(`[${l.label}](${l.href}): ${l.display}`)),
+    ...contactLinks().map((l) => bullet(`[${l.label}](${new URL(l.href, siteUrl).href}): ${l.display}`)),
     "",
   ];
   return new Response(lines.join("\n"), {
