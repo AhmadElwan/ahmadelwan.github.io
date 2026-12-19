@@ -1,4 +1,4 @@
-import { formConfig, ntfyTopic } from "@/lib/config";
+import { formConfig } from "@/lib/config";
 
 const OWNER_KEY = "ae-owner";
 const SEEN_KEY = "ae-links-seen";
@@ -59,17 +59,6 @@ function enabled() {
   return !local || new URLSearchParams(window.location.search).has("notify");
 }
 
-function pushToPhone(title: string, message: string) {
-  if (!ntfyTopic) return;
-  const query = new URLSearchParams({ title, tags: "link" });
-  fetch(`https://ntfy.sh/${ntfyTopic}?${query}`, {
-    method: "POST",
-    body: message,
-    mode: "no-cors",
-    keepalive: true,
-  }).catch(() => undefined);
-}
-
 function sendEmail(title: string, message: string) {
   if (!formConfig.key) return;
   const body = new FormData();
@@ -83,12 +72,6 @@ function sendEmail(title: string, message: string) {
   );
 }
 
-function send(title: string) {
-  const message = detail();
-  pushToPhone(title, message);
-  sendEmail(title, message);
-}
-
 export function rememberOwner() {
   if (new URLSearchParams(window.location.search).has("me")) write("local", OWNER_KEY, "1");
 }
@@ -96,10 +79,10 @@ export function rememberOwner() {
 export function notifyVisit() {
   if (!enabled() || read("session", SEEN_KEY)) return;
   write("session", SEEN_KEY, "1");
-  send("Someone opened your link page");
+  sendEmail("Someone opened your link page", detail());
 }
 
 export function notifyTap(label: string) {
   if (!enabled()) return;
-  send(`Someone tapped ${label}`);
+  sendEmail(`Someone tapped ${label}`, detail());
 }
