@@ -1,5 +1,4 @@
-import { profile } from "@/data/profile";
-import { formConfig } from "@/lib/config";
+import { formConfig, ntfyTopic } from "@/lib/config";
 
 const OWNER_KEY = "ae-owner";
 const SEEN_KEY = "ae-links-seen";
@@ -61,10 +60,9 @@ function enabled() {
 }
 
 function pushToPhone(title: string, message: string) {
-  const topic = profile.notify.ntfyTopic;
-  if (!topic) return;
+  if (!ntfyTopic) return;
   const query = new URLSearchParams({ title, tags: "link" });
-  fetch(`https://ntfy.sh/${topic}?${query}`, {
+  fetch(`https://ntfy.sh/${ntfyTopic}?${query}`, {
     method: "POST",
     body: message,
     mode: "no-cors",

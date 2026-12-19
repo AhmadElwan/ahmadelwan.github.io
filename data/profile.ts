@@ -35,10 +35,6 @@ export const profile = {
     cv: "/ahmad-elwan-cv.pdf",
   },
 
-  notify: {
-    ntfyTopic: "ahmad-links-c5cf41999a031f90b8c7",
-  },
-
   analytics: {
     ga4Id: "G-3VT4CK8WSZ",
     clarityId: "zvnfuudb16",

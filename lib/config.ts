@@ -30,3 +30,5 @@ const rawCloudflareToken =
   clean(process.env.NEXT_PUBLIC_CLOUDFLARE_TOKEN) || clean(profile.analytics.cloudflareToken);
 
 export const cloudflareToken = /^[a-f0-9]{32}$/.test(rawCloudflareToken) ? rawCloudflareToken : "";
+
+export const ntfyTopic = clean(process.env.NEXT_PUBLIC_NTFY_TOPIC);
