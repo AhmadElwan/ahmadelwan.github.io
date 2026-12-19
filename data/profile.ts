@@ -31,7 +31,12 @@ export const profile = {
     email: "ahmadmelwan02@gmail.com",
     linkedin: "https://www.linkedin.com/in/ahmadelwan/",
     github: "https://github.com/AhmadElwan",
+    snapchat: "https://www.snapchat.com/add/ahmad.elwan2",
     cv: "/ahmad-elwan-cv.pdf",
+  },
+
+  notify: {
+    ntfyTopic: "ahmad-links-c5cf41999a031f90b8c7",
   },
 
   analytics: {

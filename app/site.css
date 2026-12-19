@@ -1563,3 +1563,103 @@ em {
   background: var(--paper);
   color: var(--ink);
 }
+.lk {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  overflow: hidden;
+}
+.lk-branch {
+  position: absolute;
+  top: -10px;
+  right: -90px;
+  width: min(460px, 90vw);
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+.lk-in {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+.lk-logo {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 22px;
+}
+.lk-name {
+  font: 600 clamp(34px, 9vw, 46px) / 1.05 var(--display);
+  letter-spacing: -0.01em;
+}
+.lk-role {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 16px;
+}
+.lk-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 34px;
+}
+.lk-list li {
+  animation: lk-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.lk-card {
+  display: block;
+  padding: 20px 24px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.lk-card:hover,
+.lk-card:focus-visible {
+  background: var(--white);
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+.lk-card:active {
+  transform: none;
+  box-shadow: none;
+}
+.lk-label {
+  display: block;
+  font: 600 26px / 1.1 var(--display);
+}
+.lk-note {
+  display: block;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.lk-fine {
+  margin-top: 30px;
+  color: var(--mute);
+  font-size: 13px;
+}
+@keyframes lk-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-list li {
+    animation: none;
+  }
+  .lk-card {
+    transition: none;
+  }
+}
