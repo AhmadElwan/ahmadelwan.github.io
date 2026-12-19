@@ -43,9 +43,6 @@ export function LinksPage({ cloudflareToken, liveHost }: LinksPageProps) {
             </li>
           ))}
         </ul>
-        <p className="lk-fine">
-          Visits and taps on these links are counted, with device type and IP address.
-        </p>
       </div>
     </main>
   );
