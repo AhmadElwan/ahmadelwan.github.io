@@ -32,6 +32,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/ahmadelwan/",
     github: "https://github.com/AhmadElwan",
     snapchat: "https://www.snapchat.com/add/ahmad.elwan2",
+    instagram: "https://www.instagram.com/ahmadelwan/",
     instagramChat: "https://ig.me/m/ahmadelwan",
     cv: "/ahmad-elwan-cv.pdf",
   },

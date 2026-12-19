@@ -10,6 +10,7 @@ const items = [
   { label: "LinkedIn", note: "Connect with me", href: profile.contact.linkedin },
   { label: "Portfolio", note: "My work, services and CV", href: "/" },
   { label: "Snapchat", note: "Add me, ahmad.elwan2", href: profile.contact.snapchat },
+  { label: "Follow me", note: "Instagram, ahmadelwan", href: profile.contact.instagram },
   { label: "Say hi", note: "Opens a chat with me on Instagram", href: profile.contact.instagramChat },
 ];
 
