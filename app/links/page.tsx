@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LinksPage } from "@/components/site/LinksPage";
+import { cloudflareToken, siteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Links",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LinksPage />;
+  return <LinksPage cloudflareToken={cloudflareToken} liveHost={new URL(siteUrl).hostname} />;
 }

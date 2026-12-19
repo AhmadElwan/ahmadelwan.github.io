@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { profile } from "@/data/profile";
-import { notifyTap, notifyVisit, rememberOwner } from "@/lib/notify";
+import { isOwner, notifyTap, notifyVisit, rememberOwner } from "@/lib/notify";
+import { loadCloudflare } from "./Analytics";
 import { Branch } from "./Branch";
 import { Logo } from "./Logo";
 
@@ -14,11 +15,16 @@ const items = [
   { label: "Say hi", note: "Opens a chat with me on Instagram", href: profile.contact.instagramChat },
 ];
 
-export function LinksPage() {
+type LinksPageProps = { cloudflareToken: string; liveHost: string };
+
+export function LinksPage({ cloudflareToken, liveHost }: LinksPageProps) {
   useEffect(() => {
     rememberOwner();
     notifyVisit();
-  }, []);
+    if (cloudflareToken && window.location.hostname === liveHost && !isOwner()) {
+      loadCloudflare(cloudflareToken);
+    }
+  }, [cloudflareToken, liveHost]);
 
   return (
     <main id="main" className="lk">
@@ -40,7 +46,7 @@ export function LinksPage() {
           ))}
         </ul>
         <p className="lk-fine">
-          Taps on these links tell me someone visited, with their device type and IP address.
+          Visits and taps on these links are counted, with device type and IP address.
         </p>
       </div>
     </main>

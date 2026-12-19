@@ -79,7 +79,7 @@ function loadClarity(id: string) {
   document.head.appendChild(tag);
 }
 
-function loadCloudflare(token: string) {
+export function loadCloudflare(token: string) {
   if (document.getElementById("cf-beacon")) return;
   const tag = document.createElement("script");
   tag.id = "cf-beacon";

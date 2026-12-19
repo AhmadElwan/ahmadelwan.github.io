@@ -72,6 +72,10 @@ function sendEmail(title: string, message: string) {
   );
 }
 
+export function isOwner() {
+  return read("local", OWNER_KEY) === "1";
+}
+
 export function rememberOwner() {
   if (new URLSearchParams(window.location.search).has("me")) write("local", OWNER_KEY, "1");
 }
