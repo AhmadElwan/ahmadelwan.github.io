@@ -6,11 +6,12 @@ export type DropLink = { label: string; href: string; cta: string; external?: bo
 
 type DropProps = { links: DropLink[] };
 
-type Piece = { kind: "link" | "olive" | "leaf"; tone: number; link?: DropLink };
+type Piece = { kind: "link" | "olive" | "leaf"; tone: number; link?: DropLink; copy?: boolean };
 
 const START_VISIBILITY = 0.4;
 const TOTAL = 52;
 const LINK_STEP = 4;
+const LINK_COPIES = 25;
 
 function buildPieces(links: DropLink[]): Piece[] {
   const pieces: Piece[] = [];
@@ -24,6 +25,10 @@ function buildPieces(links: DropLink[]): Piece[] {
     const kind = decor % 2 === 0 ? "olive" : "leaf";
     pieces.push({ kind, tone: Math.floor(decor / 2) % (kind === "olive" ? 2 : 3) });
     decor += 1;
+  }
+  for (let copy = 0; copy < LINK_COPIES; copy += 1) {
+    const slot = copy % links.length;
+    pieces.push({ kind: "link", tone: 1 + (slot % 3), link: links[slot], copy: true });
   }
   return pieces;
 }
@@ -66,12 +71,18 @@ export function Drop({ links }: DropProps) {
       <ul className="s-drop-list" ref={listRef}>
         {pieces.map((piece, index) =>
           piece.link ? (
-            <li key={index} data-kind="link" data-tone={piece.tone}>
+            <li
+              key={index}
+              data-kind="link"
+              data-tone={piece.tone}
+              {...(piece.copy ? { "data-copy": "", "aria-hidden": true } : {})}
+            >
               <a
                 href={piece.link.href}
                 draggable={false}
                 data-cta={piece.link.cta}
                 data-cta-loc="drop"
+                {...(piece.copy ? { tabIndex: -1 } : {})}
                 {...(piece.link.external ? { rel: "noopener noreferrer", target: "_blank" } : {})}
               >
                 {piece.link.label}

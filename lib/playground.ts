@@ -4,9 +4,11 @@ const { Engine, Bodies, Body, Composite, Constraint, Sleeping } = Matter;
 
 const GRAVITY = 1.9;
 const SPAWN_INTERVAL_MS = 140;
+const MAX_SPAWN_MS = 4500;
 const WALL_THICKNESS = 400;
 const WALL_HEIGHT = 6000;
-const DECOR_SPACING = 96;
+const DECOR_SPACING = 105;
+const LINK_SPACING = 150;
 const MIN_DECOR = 9;
 const RIGHT_TILT = 1.1;
 const RIGHT_TORQUE = 0.004;
@@ -58,6 +60,13 @@ export function startPlayground(root: HTMLElement, list: HTMLUListElement): () =
   const keep = spreadIndexes(extras.length, wanted);
   extras.forEach((chip, index) => {
     chip.hidden = !keep.has(index);
+  });
+
+  const copies = allChips.filter((chip) => chip.dataset.kind === "link" && "copy" in chip.dataset);
+  const baseLinks = allChips.length - extras.length - copies.length;
+  const wantedCopies = Math.min(Math.max(Math.round(width / LINK_SPACING) - baseLinks, 0), copies.length);
+  copies.forEach((chip, index) => {
+    chip.hidden = index >= wantedCopies;
   });
 
   root.classList.add("is-live");
@@ -112,7 +121,7 @@ export function startPlayground(root: HTMLElement, list: HTMLUListElement): () =
           Composite.add(engine.world, body);
           wake();
         },
-        index * SPAWN_INTERVAL_MS + 250,
+        index * Math.min(SPAWN_INTERVAL_MS, MAX_SPAWN_MS / chips.length) + 250,
       ),
     );
   });
