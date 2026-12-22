@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { setTrackingLevel, track } from "@/lib/analytics";
+import { isOwner, rememberOwner } from "@/lib/notify";
+import { consentRequired } from "@/lib/region";
 
 type Choice = "granted" | "essential" | "denied";
 
@@ -100,8 +102,11 @@ export function Analytics({ gaId, clarityId, cloudflareToken, liveHost }: Analyt
   );
   const [stored, setStored] = useState<Choice | null | undefined>(undefined);
   const [reopened, setReopened] = useState(false);
-  const choice = mounted && stored === undefined ? readChoice() : stored;
-  const live = mounted && window.location.hostname === liveHost;
+  const saved = mounted && stored === undefined ? readChoice() : stored;
+  const required = !mounted || consentRequired();
+  const choice: Choice | null = saved ?? (mounted && !required ? "granted" : null);
+  if (mounted) rememberOwner();
+  const live = mounted && window.location.hostname === liveHost && !isOwner();
 
   useEffect(() => {
     const onOpen = (event: MouseEvent) => {
@@ -166,12 +171,14 @@ export function Analytics({ gaId, clarityId, cloudflareToken, liveHost }: Analyt
     setReopened(false);
   };
 
-  if (!mounted || (choice !== null && !reopened)) return null;
+  if (!mounted || (!reopened && (saved !== null || !required))) return null;
 
   return (
     <div className="s-consent" role="region" aria-label="Analytics consent">
       <p>
-        I use Google Analytics and Microsoft Clarity to improve this site. Nothing runs unless you allow it.
+        {required
+          ? "I use Google Analytics and Microsoft Clarity to improve this site. Nothing runs unless you allow it."
+          : "I use Google Analytics and Microsoft Clarity to improve this site. You can limit or turn them off here."}
       </p>
       <div className="s-consent-btns">
         <button type="button" className="s-consent-yes" onClick={() => decide("granted")}>

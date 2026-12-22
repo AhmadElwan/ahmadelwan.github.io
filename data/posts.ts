@@ -66,3 +66,9 @@ export const posts: Post[] = [
 export const postsShown = 4;
 
 export const latestPosts = () => [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, postsShown);
+
+export const postedAt = (post: Post) => {
+  const id = /urn:li:activity:(\d+)/.exec(post.url)?.[1];
+  if (!id) return post.date;
+  return new Date(Number(BigInt(id) >> 22n)).toISOString().replace(/\.\d{3}Z$/, "Z");
+};

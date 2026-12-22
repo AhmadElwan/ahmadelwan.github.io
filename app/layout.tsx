@@ -3,7 +3,8 @@ import { preload } from "react-dom";
 import "./fonts.css";
 import "./site.css";
 import { profile } from "@/data/profile";
-import { siteUrl, isIndexable } from "@/lib/config";
+import { Analytics } from "@/components/site/Analytics";
+import { clarityId, cloudflareToken, gaId, siteUrl, isIndexable } from "@/lib/config";
 
 const title = `${profile.name} · ${profile.title}`;
 
@@ -45,6 +46,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        {gaId && (
+          <Analytics
+            gaId={gaId}
+            clarityId={clarityId}
+            cloudflareToken={cloudflareToken}
+            liveHost={new URL(siteUrl).hostname}
+          />
+        )}
       </body>
     </html>
   );

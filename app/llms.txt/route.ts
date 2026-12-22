@@ -37,7 +37,7 @@ export function GET() {
     "## Experience",
     "",
     bullet(`${e.role}, ${e.org}, ${e.place}, ${e.period}`),
-    ...e.areas.map((a) => bullet(`${a.label} (${a.meta}): ${a.summary}`)),
+    ...e.areas.map((a) => `  ${bullet(`${a.label} (${a.meta}): ${a.summary}`)}`),
     "",
     "## Skills",
     "",

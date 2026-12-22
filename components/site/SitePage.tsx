@@ -1,6 +1,6 @@
 import { profile, contactLinks } from "@/data/profile";
 import { posts, postsShown } from "@/data/posts";
-import { clarityId, cloudflareToken, formConfig, gaId, siteUrl } from "@/lib/config";
+import { formConfig, gaId } from "@/lib/config";
 import { Accent } from "@/components/Accent";
 import { PostsBlock } from "@/components/PostsBlock";
 import { Logo } from "./Logo";
@@ -10,7 +10,6 @@ import { Clock } from "./Clock";
 import { Cover } from "./covers";
 import { ContactForm } from "./ContactForm";
 import { SiteBehavior } from "./SiteBehavior";
-import { Analytics } from "./Analytics";
 import { Drop, type DropLink } from "./Drop";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -389,14 +388,6 @@ export function SitePage() {
       </footer>
 
       <SiteBehavior />
-      {gaId && (
-        <Analytics
-          gaId={gaId}
-          clarityId={clarityId}
-          cloudflareToken={cloudflareToken}
-          liveHost={new URL(siteUrl).hostname}
-        />
-      )}
     </>
   );
 }

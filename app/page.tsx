@@ -1,5 +1,5 @@
 import { SitePage } from "@/components/site/SitePage";
-import { latestPosts } from "@/data/posts";
+import { latestPosts, postedAt } from "@/data/posts";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/config";
 import { lastModified } from "@/lib/lastmod";
@@ -28,7 +28,7 @@ export default function Page() {
     url: post.url,
     headline: post.title,
     description: post.summary,
-    datePublished: post.date,
+    datePublished: postedAt(post),
     inLanguage: "en",
     author: { "@id": personId },
     ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
