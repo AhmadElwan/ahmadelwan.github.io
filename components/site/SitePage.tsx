@@ -11,6 +11,7 @@ import { Cover } from "./covers";
 import { ContactForm } from "./ContactForm";
 import { SiteBehavior } from "./SiteBehavior";
 import { Analytics } from "./Analytics";
+import { Drop, type DropLink } from "./Drop";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const STACK = [
@@ -31,6 +32,17 @@ export function SitePage() {
   const links = contactLinks();
   const exp = profile.experience;
   const hasPosts = posts.length > 0;
+  const dropLinks: DropLink[] = [
+    {
+      label: "Hire me",
+      href: `mailto:${profile.contact.email}?subject=Working%20together`,
+      cta: "hire_me",
+    },
+    { label: "Contact me", href: "#contact", cta: "start_project" },
+    { label: "Download CV", href: profile.contact.cv, cta: "cv_download", external: true },
+    { label: "GitHub", href: profile.contact.github, cta: "contact_github", external: true },
+    { label: "LinkedIn", href: profile.contact.linkedin, cta: "contact_linkedin", external: true },
+  ];
   const n = { services: "01", work: "02", exp: "03", about: "04", skills: "05", posts: "06" };
 
   return (
@@ -306,7 +318,19 @@ export function SitePage() {
             <p className="s-h2" data-rv>
               Notes from <em>building.</em>
             </p>
-            <PostsBlock limit={3} />
+            <PostsBlock limit={4} />
+            <p className="s-posts-more" data-rv>
+              <a
+                className="s-btn s-btn-red"
+                href={`${profile.contact.linkedin}recent-activity/shares/`}
+                rel="noopener noreferrer"
+                target="_blank"
+                data-cta="contact_linkedin"
+                data-cta-loc="posts"
+              >
+                See all posts on LinkedIn
+              </a>
+            </p>
           </section>
         )}
 
@@ -342,6 +366,8 @@ export function SitePage() {
           </div>
         </section>
       </main>
+
+      <Drop links={dropLinks} />
 
       <footer className="s-foot">
         <div className="s-wrap s-foot-in">
