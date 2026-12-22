@@ -1,5 +1,5 @@
 import { profile, contactLinks } from "@/data/profile";
-import { posts } from "@/data/posts";
+import { posts, postsShown } from "@/data/posts";
 import { clarityId, cloudflareToken, formConfig, gaId, siteUrl } from "@/lib/config";
 import { Accent } from "@/components/Accent";
 import { PostsBlock } from "@/components/PostsBlock";
@@ -318,7 +318,7 @@ export function SitePage() {
             <p className="s-h2" data-rv>
               Notes from <em>building.</em>
             </p>
-            <PostsBlock limit={4} />
+            <PostsBlock limit={postsShown} />
             <p className="s-posts-more" data-rv>
               <a
                 className="s-btn s-btn-red"

@@ -62,3 +62,7 @@ export const posts: Post[] = [
     tags: ["DevFestAmman", "GDGAmman", "AIAgents"],
   },
 ];
+
+export const postsShown = 4;
+
+export const latestPosts = () => [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, postsShown);

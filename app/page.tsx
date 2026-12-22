@@ -1,4 +1,5 @@
 import { SitePage } from "@/components/site/SitePage";
+import { latestPosts } from "@/data/posts";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/config";
 import { lastModified } from "@/lib/lastmod";
@@ -21,6 +22,17 @@ export default function Page() {
     knowsLanguage: "en",
     sameAs,
   };
+  const recent = latestPosts().map((post) => ({
+    "@type": "SocialMediaPosting",
+    "@id": post.url,
+    url: post.url,
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    inLanguage: "en",
+    author: { "@id": personId },
+    ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -41,8 +53,10 @@ export default function Page() {
         inLanguage: "en",
         isPartOf: { "@id": `${siteUrl}/#website` },
         mainEntity: { "@id": personId },
+        ...(recent.length ? { hasPart: recent.map((post) => ({ "@id": post["@id"] })) } : {}),
         ...(lastModified ? { dateModified: lastModified.toISOString() } : {}),
       },
+      ...recent,
     ],
   };
   return (

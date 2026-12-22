@@ -1,3 +1,4 @@
+import { latestPosts } from "@/data/posts";
 import { contactLinks, profile } from "@/data/profile";
 import { siteUrl } from "@/lib/config";
 
@@ -7,6 +8,7 @@ const bullet = (text: string) => `- ${text}`;
 
 export function GET() {
   const e = profile.experience;
+  const recent = latestPosts();
   const lines = [
     `# ${profile.name}`,
     "",
@@ -18,7 +20,9 @@ export function GET() {
     "",
     "## Page",
     "",
-    bullet(`[Portfolio](${siteUrl}): services, selected work, experience, about, skills and contact`),
+    bullet(
+      `[Portfolio](${siteUrl}): services, selected work, experience, about, skills, recent posts and contact`,
+    ),
     "",
     "## Services",
     "",
@@ -39,6 +43,14 @@ export function GET() {
     "",
     ...profile.skills.map((g) => bullet(`${g.group}: ${g.items.join(", ")}`)),
     "",
+    ...(recent.length
+      ? [
+          "## Recent LinkedIn posts",
+          "",
+          ...recent.map((p) => bullet(`[${p.title}](${p.url}) (${p.date}): ${p.summary}`)),
+          "",
+        ]
+      : []),
     "## Contact",
     "",
     ...contactLinks().map((l) => bullet(`[${l.label}](${new URL(l.href, siteUrl).href}): ${l.display}`)),
