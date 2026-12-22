@@ -9,42 +9,22 @@ type DropProps = { links: DropLink[] };
 type Piece = { kind: "link" | "olive" | "leaf"; tone: number; link?: DropLink };
 
 const START_VISIBILITY = 0.4;
-const PATTERN = [
-  "link",
-  "olive",
-  "leaf",
-  "olive",
-  "link",
-  "leaf",
-  "olive",
-  "leaf",
-  "link",
-  "olive",
-  "leaf",
-  "olive",
-  "link",
-  "leaf",
-  "olive",
-  "leaf",
-  "link",
-  "olive",
-  "leaf",
-  "olive",
-] as const;
+const TOTAL = 52;
+const LINK_STEP = 4;
 
 function buildPieces(links: DropLink[]): Piece[] {
-  const counts = { link: 0, olive: 0, leaf: 0 };
   const pieces: Piece[] = [];
-  PATTERN.forEach((kind) => {
-    const count = counts[kind];
-    counts[kind] += 1;
-    if (kind === "link") {
-      const link = links[count];
-      if (link) pieces.push({ kind, tone: 1 + (count % 3), link });
-      return;
+  let decor = 0;
+  for (let index = 0; index < TOTAL; index += 1) {
+    const slot = index / LINK_STEP;
+    if (index % LINK_STEP === 0 && slot < links.length) {
+      pieces.push({ kind: "link", tone: 1 + (slot % 3), link: links[slot] });
+      continue;
     }
-    pieces.push({ kind, tone: count % (kind === "olive" ? 2 : 3) });
-  });
+    const kind = decor % 2 === 0 ? "olive" : "leaf";
+    pieces.push({ kind, tone: Math.floor(decor / 2) % (kind === "olive" ? 2 : 3) });
+    decor += 1;
+  }
   return pieces;
 }
 

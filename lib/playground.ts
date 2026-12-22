@@ -2,12 +2,12 @@ import Matter from "matter-js";
 
 const { Engine, Bodies, Body, Composite, Constraint, Sleeping } = Matter;
 
-const GRAVITY = 1.5;
+const GRAVITY = 1.9;
 const SPAWN_INTERVAL_MS = 140;
 const WALL_THICKNESS = 400;
 const WALL_HEIGHT = 6000;
-const NARROW_WIDTH = 640;
-const NARROW_LIMIT = 14;
+const DECOR_SPACING = 96;
+const MIN_DECOR = 9;
 const RIGHT_TILT = 1.1;
 const RIGHT_TORQUE = 0.004;
 const RIGHT_SPEED = 2;
@@ -53,14 +53,12 @@ export function startPlayground(root: HTMLElement, list: HTMLUListElement): () =
   let width = root.clientWidth;
   let height = 0;
 
-  if (width < NARROW_WIDTH && allChips.length > NARROW_LIMIT) {
-    const extras = allChips.filter((chip) => chip.dataset.kind !== "link");
-    const room = Math.max(NARROW_LIMIT - (allChips.length - extras.length), 0);
-    const keep = spreadIndexes(extras.length, room);
-    extras.forEach((chip, index) => {
-      chip.hidden = !keep.has(index);
-    });
-  }
+  const extras = allChips.filter((chip) => chip.dataset.kind !== "link");
+  const wanted = Math.min(Math.max(Math.round(width / DECOR_SPACING), MIN_DECOR), extras.length);
+  const keep = spreadIndexes(extras.length, wanted);
+  extras.forEach((chip, index) => {
+    chip.hidden = !keep.has(index);
+  });
 
   root.classList.add("is-live");
   height = root.clientHeight;
@@ -76,10 +74,10 @@ export function startPlayground(root: HTMLElement, list: HTMLUListElement): () =
     const x = Math.min(Math.max(slots[index], w / 2), width - w / 2);
     return Bodies.rectangle(x, -h, w, h, {
       chamfer: { radius: h / 2 },
-      restitution: 0.15,
+      restitution: 0.06,
       friction: 0.5,
       frictionAir: 0.008,
-      density: 0.008,
+      density: 0.022,
       angle: (Math.random() - 0.5) * 1.2,
       sleepThreshold: 45,
     });
@@ -189,7 +187,7 @@ export function startPlayground(root: HTMLElement, list: HTMLUListElement): () =
       pointA: point,
       bodyB: body,
       pointB: { x: dx * cos + dy * sin, y: -dx * sin + dy * cos },
-      stiffness: 0.2,
+      stiffness: 0.26,
       damping: 0.16,
       length: 0,
     });

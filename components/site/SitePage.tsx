@@ -378,7 +378,7 @@ export function SitePage() {
           <span className="s-foot-r">
             {gaId && (
               <button type="button" className="s-foot-btn" data-consent-open>
-                Analytics settings
+                Privacy settings
               </button>
             )}
             <a href="#top">Back to top</a>
