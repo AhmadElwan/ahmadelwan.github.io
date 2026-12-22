@@ -372,8 +372,10 @@ export function SitePage() {
       <footer className="s-foot">
         <div className="s-wrap s-foot-in">
           <span className="s-foot-id">
-            <Logo className="s-foot-sym" />© <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
-            {profile.name} · {profile.location}
+            <Logo className="s-foot-sym" />
+            <span>
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}
+            </span>
           </span>
           <span className="s-foot-r">
             {gaId && (
